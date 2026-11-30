@@ -172,3 +172,43 @@ Source inspection completed
 **My recommendation:** Modernize rather than discard this repository. Its native custom-operation architecture is a useful foundation, but the existing implementation should not be treated as production-ready.
 
 One decision before implementation: should `my_op` become a **standalone modern TensorFlow Custom Ops framework**, retaining TensorFlow as its primary target, or should it evolve into a **general-purpose native operator framework** supporting TensorFlow, PyTorch and LMLM backends?
+The next implementation milestone is committed to GitHub.
+
+**PR #1 — Python operator runtime**
+
+Merged
+
+[View merged implementation](https://github.com/auraecosystem/my_op/pull/1?utm_source=chatgpt.com)\
+Includes backend-neutral registration, dispatch, and TensorFlow, PyTorch and LMLM adapters.
+
+**PR #2 — Native C ABI and CPU kernels**
+
+Draft
+
+[Review native implementation](https://github.com/auraecosystem/my_op/pull/2?utm_source=chatgpt.com)
+
+GitHub reports mergeable.
+
+### **Native implementation added**
+
+| Component       | Implementation                              |
+| --------------- | ------------------------------------------- |
+| ABI             | Experimental versioned C interface          |
+| Tensor contract | Shape, dtype, strides, device and ownership |
+| CPU kernel 1    | Float32 `TimeTwo`                           |
+| CPU kernel 2    | Int32 `ZeroOut`                             |
+| Build           | CMake                                       |
+| Tests           | CTest                                       |
+| Documentation   | `ABI_CONTRACT.md`                           |
+
+### **Important verification status**
+
+- Python runtime tests: previously reported 5/5 passing.
+- Native C++ tests: committed, not yet executed.
+- TensorFlow/CUDA integration: pending.
+- PyTorch/LMLM native integration: pending.
+- ABI v1: experimental, not yet stable.
+
+The next milestone is **backend interoperability**: connect the Python adapters to the native ABI, establish tensor ownership and memory interoperability, then implement and test CPU/GPU parity.
+
+I have left PR #2 in draft rather than presenting unverified native code as production-ready.
