@@ -12,25 +12,16 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 # ==============================================================================
-"""Setup for pip package."""
-from __future__ import absolute_import
-from __future__ import division
-from __future__ import print_function
+"""Package the legacy TensorFlow examples and Aura native operator runtime."""
 
-from setuptools import Extension
-from setuptools import find_packages
-from setuptools import setup
+from setuptools import find_packages, setup
+from setuptools.command.install import install
 from setuptools.dist import Distribution
 
-
-__version__ = '0.0.1'
-REQUIRED_PACKAGES = [
-    'tensorflow >= 2.1.0',
-]
-project_name = 'tensorflow-custom-ops'
+__version__ = "0.1.0"
+project_name = "tensorflow-custom-ops"
 
 
-from setuptools.command.install import install
 class InstallPlatlib(install):
     def finalize_options(self):
         install.finalize_options(self)
@@ -38,43 +29,48 @@ class InstallPlatlib(install):
 
 
 class BinaryDistribution(Distribution):
-  """This class is needed in order to create OS specific wheels."""
+    """Mark the distribution as platform-specific for native shared libraries."""
 
-  def has_ext_modules(self):
-    return True
+    def has_ext_modules(self):
+        return True
 
-  def is_pure(self):
-    return False
+    def is_pure(self):
+        return False
+
 
 setup(
     name=project_name,
     version=__version__,
-    description=('tensorflow-custom-ops is an examples for custom ops for TensorFlow'),
-    author='Google Inc.',
-    author_email='opensource@google.com',
-    # Contained modules and scripts.
+    description=(
+        "TensorFlow custom-op examples and a backend-neutral native operator runtime"
+    ),
+    author="Seriki walter Yakub",
     packages=find_packages(),
-    install_requires=REQUIRED_PACKAGES,
-    # Add in any packaged data.
+    python_requires=">=3.8",
+    install_requires=[],
+    extras_require={
+        "tensorflow": ["tensorflow>=2.1.0"],
+        "pytorch": ["torch>=2.0.0"],
+        "all": ["tensorflow>=2.1.0", "torch>=2.0.0"],
+    },
     include_package_data=True,
     zip_safe=False,
     distclass=BinaryDistribution,
-    cmdclass={'install': InstallPlatlib},
-    # PyPI package information.
+    cmdclass={"install": InstallPlatlib},
     classifiers=[
-        'Development Status :: 4 - Beta',
-        'Intended Audience :: Developers',
-        'Intended Audience :: Education',
-        'Intended Audience :: Science/Research',
-        'License :: OSI Approved :: Apache Software License',
-        'Programming Language :: Python :: 2.7',
-        'Programming Language :: Python :: 3.4',
-        'Programming Language :: Python :: 3.5',
-        'Programming Language :: Python :: 3.6',
-        'Topic :: Scientific/Engineering :: Mathematics',
-        'Topic :: Software Development :: Libraries :: Python Modules',
-        'Topic :: Software Development :: Libraries',
+        "Development Status :: 3 - Alpha",
+        "Intended Audience :: Developers",
+        "Intended Audience :: Science/Research",
+        "License :: OSI Approved :: Apache Software License",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3.8",
+        "Programming Language :: Python :: 3.9",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Topic :: Scientific/Engineering :: Mathematics",
+        "Topic :: Software Development :: Libraries :: Python Modules",
     ],
-    license='Apache 2.0',
-    keywords='tensorflow custom op machine learning',
+    license="Apache-2.0",
+    keywords="native operators tensorflow pytorch lmlm machine learning",
 )

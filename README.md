@@ -1,3 +1,58 @@
+# Aura Native Operators + TensorFlow Custom Op Examples
+
+This repository preserves its original TensorFlow custom-op examples and now
+includes a backend-neutral operator runtime for coordinating implementations
+across TensorFlow, PyTorch, and LMLM.
+
+## Backend-neutral runtime
+
+The `aura_native_ops` package provides operator contracts, a thread-safe
+registry, and explicit backend dispatch. The core has no mandatory ML framework
+dependency. TensorFlow and PyTorch are optional adapters; LMLM is integrated
+through an injected executor implementing `execute_operator()`.
+
+**Important:** backend selection is explicit. The runtime does not silently
+fall back from one framework to another. The LMLM adapter delegates execution
+to the LMLM runtime rather than wrapping LMLM in TensorFlow or PyTorch.
+
+Quick example:
+
+```python
+from aura_native_ops import Backend, NativeOperatorRuntime, OperatorSpec
+
+runtime = NativeOperatorRuntime()
+runtime.register(
+    OperatorSpec("math.double", input_count=1, output_count=1),
+    Backend.PYTORCH,
+    lambda tensor: tensor * 2,
+)
+result = runtime.execute("math.double", tensor, backend=Backend.PYTORCH)
+```
+
+Install framework dependencies only when needed:
+
+```bash
+pip install ".[tensorflow]"
+pip install ".[pytorch]"
+```
+
+Run the framework-independent runtime tests:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Architecture and implementation boundaries:
+- [Native Operator Architecture](docs/NATIVE_OPERATOR_ARCHITECTURE.md)
+- [Native Operator Roadmap](docs/NATIVE_OPERATOR_ROADMAP.md)
+
+The initial backend-neutral layer does not claim a stable C ABI, automatic
+device placement, shared-memory tensor interchange, or production native
+kernels. Those are later milestones requiring explicit ownership, lifetime,
+and ABI contracts.
+
+---
+
 # TensorFlow Custom Op
 This is a guide for users who want to write custom c++ op for TensorFlow and distribute the op as a pip package. This repository serves as both a working example of the op building and packaging process, as well as a template/starting point for writing your own ops. The way this repository is set up allow you to build your custom ops from TensorFlow's pip package instead of building TensorFlow from scratch. This guarantee that the shared library you build will be binary compatible with TensorFlow's pip packages.
 
