@@ -4,3 +4,5 @@ recursive-include aura_native_ops *.py
 recursive-include tests *.py
 recursive-include docs *.md
 include native_ops/README.md
+
+recursive-include native_ops *.h *.cc CMakeLists.txt *.md
