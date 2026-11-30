@@ -1,3 +1,21 @@
+## Experimental native C ABI
+
+The repository now includes a portable CPU reference implementation behind an
+experimental, versioned C ABI. It defines borrowed tensor views and explicit
+status codes, with initial float32 `TimeTwo` and int32 `ZeroOut` kernels.
+Version 1 accepts contiguous CPU tensors only and does not claim a stable ABI.
+
+Build and run the native tests:
+
+```bash
+cmake -S native_ops -B build/native_ops
+cmake --build build/native_ops --parallel
+ctest --test-dir build/native_ops --output-on-failure
+```
+
+See [native ABI contract](native_ops/ABI_CONTRACT.md) and
+[native operator build guide](native_ops/README.md).
+
 # Aura Native Operators + TensorFlow Custom Op Examples
 
 This repository preserves its original TensorFlow custom-op examples and now
