@@ -1,8 +1,17 @@
-# Native operator layer
+# Aura native operator layer
 
-The implementation currently lives in the importable `aura_native_ops` Python
-package at the repository root. This directory is reserved for future native
-(C/C++/CUDA) kernel sources and build definitions; no native ABI is claimed yet.
+This directory contains the experimental C ABI and portable CPU reference
+kernels. The backend-neutral Python registry lives in
+`../aura_native_ops/`.
 
-See [Native Operator Architecture](../docs/NATIVE_OPERATOR_ARCHITECTURE.md)
-and [Roadmap](../docs/NATIVE_OPERATOR_ROADMAP.md).
+## Build and test
+
+```bash
+cmake -S native_ops -B build/native_ops -DAURA_NATIVE_OPS_BUILD_TESTS=ON
+cmake --build build/native_ops --parallel
+ctest --test-dir build/native_ops --output-on-failure
+```
+
+The ABI is experimental v1, not yet a stable ABI guarantee. See
+[ABI_CONTRACT.md](ABI_CONTRACT.md) for tensor layout, ownership, and execution
+rules.
