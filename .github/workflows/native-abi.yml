@@ -1,0 +1,37 @@
+name: Native operator ABI
+
+on:
+  push:
+    branches:
+      - "**"
+    paths:
+      - "native_ops/**"
+      - ".github/workflows/native-abi.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "native_ops/**"
+      - ".github/workflows/native-abi.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  native-abi:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Configure native ABI
+        run: >-
+          cmake -S native_ops -B build/native_ops
+          -DAURA_NATIVE_OPS_BUILD_TESTS=ON
+          -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build native ABI
+        run: cmake --build build/native_ops --parallel 2
+
+      - name: Run native ABI tests
+        run: ctest --test-dir build/native_ops --output-on-failure
