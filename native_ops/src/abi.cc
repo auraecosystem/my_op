@@ -67,6 +67,14 @@ AuraStatusCode ValidatePair(
     SetStatus(status, AURA_STATUS_UNSUPPORTED, "ABI v1 CPU kernels require CPU tensors");
     return AURA_STATUS_UNSUPPORTED;
   }
+  if (input->device_id != 0 || output->device_id != 0) {
+    SetStatus(status, AURA_STATUS_INVALID_ARGUMENT, "CPU tensor device_id must be zero");
+    return AURA_STATUS_INVALID_ARGUMENT;
+  }
+  if (input->flags != 0 || output->flags != 0) {
+    SetStatus(status, AURA_STATUS_INVALID_ARGUMENT, "ABI v1 tensor flags are reserved and must be zero");
+    return AURA_STATUS_INVALID_ARGUMENT;
+  }
   if (input->rank != output->rank || input->rank > AURA_TENSOR_MAX_RANK) {
     SetStatus(status, AURA_STATUS_INVALID_ARGUMENT, "input/output rank mismatch");
     return AURA_STATUS_INVALID_ARGUMENT;
