@@ -52,6 +52,16 @@ int main() {
   assert(aura_time_two_f32(&input_f32, &wrong_device, &status) ==
          AURA_STATUS_UNSUPPORTED);
 
+  AuraTensorView wrong_device_id = output_f32;
+  wrong_device_id.device_id = 1;
+  assert(aura_time_two_f32(&input_f32, &wrong_device_id, &status) ==
+         AURA_STATUS_INVALID_ARGUMENT);
+
+  AuraTensorView reserved_flags = output_f32;
+  reserved_flags.flags = 1;
+  assert(aura_time_two_f32(&input_f32, &reserved_flags, &status) ==
+         AURA_STATUS_INVALID_ARGUMENT);
+
   const int64_t empty_dims[] = {0, 3};
   AuraTensorView empty_in = View(nullptr, AURA_DTYPE_FLOAT32, empty_dims, 2);
   AuraTensorView empty_out = View(nullptr, AURA_DTYPE_FLOAT32, empty_dims, 2);
